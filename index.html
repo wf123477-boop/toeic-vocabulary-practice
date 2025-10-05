@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC 詞彙練習 - 200個重要單字</title>
+    <meta name="description" content="精通200個重要的TOEIC詞彙單字，包含互動式練習，包括詞義選擇和聽力練習。提升您的英語詞彙能力，準備TOEIC考試。">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .question-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .question-type {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .word {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .audio-player {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .audio-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .audio-btn:hover {
+            background: #5568d3;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(4px);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: #5568d3;
+        }
+
+        .submit-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feedback.correct {
+            border-left: 4px solid #10b981;
+        }
+
+        .feedback.incorrect {
+            border-left: 4px solid #ef4444;
+        }
+
+        .feedback-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .feedback.correct .feedback-title {
+            color: #10b981;
+        }
+
+        .feedback.incorrect .feedback-title {
+            color: #ef4444;
+        }
+
+        .complete-screen {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .complete-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .complete-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 18px;
+        }
+
+        @media (max-width: 640px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <div class="loading">載入中...</div>
+    </div>
+
+    <script>
+        // 詞彙資料
+        const vocabularyData = [
+            { id: 1, word: "accommodate", definition: "to provide lodging or space for", exampleSentence: "The hotel can accommodate up to 500 guests for the conference.", wrongAnswers: ["to reject", "to ignore", "to cancel"], difficulty: "medium", category: "business" },
+            { id: 2, word: "accomplish", definition: "to complete successfully", exampleSentence: "We accomplished all our quarterly goals ahead of schedule.", wrongAnswers: ["to fail", "to delay", "to start"], difficulty: "easy", category: "business" },
+            { id: 3, word: "accurate", definition: "correct and precise", exampleSentence: "Please ensure all financial reports are accurate before submission.", wrongAnswers: ["incorrect", "approximate", "vague"], difficulty: "easy", category: "business" },
+            { id: 4, word: "address", definition: "to deal with or speak to", exampleSentence: "The manager will address your concerns at tomorrow's meeting.", wrongAnswers: ["to ignore", "to avoid", "to forget"], difficulty: "medium", category: "business" },
+            { id: 5, word: "adjacent", definition: "next to or adjoining", exampleSentence: "The conference room is adjacent to the main office.", wrongAnswers: ["opposite", "distant", "separate"], difficulty: "medium", category: "daily" },
+            { id: 6, word: "allocate", definition: "to distribute or assign", exampleSentence: "We need to allocate more resources to the marketing department.", wrongAnswers: ["to waste", "to collect", "to remove"], difficulty: "hard", category: "business" },
+            { id: 7, word: "alternative", definition: "another option or choice", exampleSentence: "We should consider alternative solutions to this problem.", wrongAnswers: ["only choice", "requirement", "restriction"], difficulty: "easy", category: "business" },
+            { id: 8, word: "anticipate", definition: "to expect or predict", exampleSentence: "We anticipate strong sales growth in the next quarter.", wrongAnswers: ["to doubt", "to remember", "to regret"], difficulty: "medium", category: "business" },
+            { id: 9, word: "assess", definition: "to evaluate or estimate", exampleSentence: "The team will assess the project's progress next week.", wrongAnswers: ["to guess randomly", "to ignore", "to cancel"], difficulty: "medium", category: "business" },
+            { id: 10, word: "available", definition: "ready for use or accessible", exampleSentence: "The manager is available for meetings on Tuesday afternoon.", wrongAnswers: ["busy", "absent", "unavailable"], difficulty: "easy", category: "daily" },
+            { id: 11, word: "benefit", definition: "an advantage or profit", exampleSentence: "The new policy will benefit all employees.", wrongAnswers: ["a disadvantage", "a loss", "a problem"], difficulty: "easy", category: "business" },
+            { id: 12, word: "capable", definition: "having ability or competence", exampleSentence: "She is capable of handling complex projects independently.", wrongAnswers: ["unable", "incompetent", "unqualified"], difficulty: "easy", category: "business" },
+            { id: 13, word: "collaboration", definition: "working together on a project", exampleSentence: "The project succeeded through collaboration between departments.", wrongAnswers: ["competition", "isolation", "conflict"], difficulty: "medium", category: "business" },
+            { id: 14, word: "comprehensive", definition: "complete and including everything", exampleSentence: "The report provides a comprehensive analysis of market trends.", wrongAnswers: ["incomplete", "partial", "limited"], difficulty: "hard", category: "academic" },
+            { id: 15, word: "conduct", definition: "to organize and carry out", exampleSentence: "We will conduct a survey to gather customer feedback.", wrongAnswers: ["to cancel", "to postpone", "to refuse"], difficulty: "medium", category: "business" },
+            { id: 16, word: "confirm", definition: "to verify or establish as true", exampleSentence: "Please confirm your attendance at the meeting by email.", wrongAnswers: ["to deny", "to question", "to cancel"], difficulty: "easy", category: "business" },
+            { id: 17, word: "consequence", definition: "a result or effect of an action", exampleSentence: "The consequence of missing the deadline was a penalty fee.", wrongAnswers: ["a cause", "a beginning", "a plan"], difficulty: "medium", category: "business" },
+            { id: 18, word: "considerable", definition: "large or significant in amount", exampleSentence: "The company has made considerable progress this year.", wrongAnswers: ["small", "insignificant", "minimal"], difficulty: "medium", category: "business" },
+            { id: 19, word: "contribute", definition: "to give or add to something", exampleSentence: "All team members contribute to the project's success.", wrongAnswers: ["to take away", "to withhold", "to prevent"], difficulty: "easy", category: "business" },
+            { id: 20, word: "criterion", definition: "a standard for judgment", exampleSentence: "Experience is an important criterion for this position.", wrongAnswers: ["a random choice", "an opinion", "a guess"], difficulty: "hard", category: "academic" },
+            { id: 21, word: "crucial", definition: "extremely important or essential", exampleSentence: "Time management is crucial for project success.", wrongAnswers: ["unimportant", "optional", "trivial"], difficulty: "medium", category: "business" },
+            { id: 22, word: "decline", definition: "to decrease or refuse", exampleSentence: "Sales have declined significantly this quarter.", wrongAnswers: ["to increase", "to improve", "to accept"], difficulty: "medium", category: "business" },
+            { id: 23, word: "demonstrate", definition: "to show or prove clearly", exampleSentence: "The test results demonstrate the effectiveness of the new method.", wrongAnswers: ["to hide", "to question", "to doubt"], difficulty: "medium", category: "academic" },
+            { id: 24, word: "efficient", definition: "working well with no waste", exampleSentence: "The new system is more efficient than the old one.", wrongAnswers: ["wasteful", "ineffective", "slow"], difficulty: "easy", category: "business" },
+            { id: 25, word: "enhance", definition: "to improve or increase quality", exampleSentence: "Training programs enhance employee productivity.", wrongAnswers: ["to worsen", "to reduce", "to damage"], difficulty: "medium", category: "business" },
+            { id: 26, word: "establish", definition: "to set up or create", exampleSentence: "The company was established in 1995.", wrongAnswers: ["to destroy", "to close", "to abandon"], difficulty: "medium", category: "business" },
+            { id: 27, word: "estimate", definition: "to calculate approximately", exampleSentence: "We estimate that the project will take three months.", wrongAnswers: ["to know exactly", "to ignore", "to cancel"], difficulty: "easy", category: "business" },
+            { id: 28, word: "exceed", definition: "to go beyond a limit", exampleSentence: "Our sales exceeded expectations this month.", wrongAnswers: ["to fall short", "to meet exactly", "to avoid"], difficulty: "medium", category: "business" },
+            { id: 29, word: "facilitate", definition: "to make easier or help", exampleSentence: "New software will facilitate communication between teams.", wrongAnswers: ["to hinder", "to block", "to complicate"], difficulty: "hard", category: "business" },
+            { id: 30, word: "implement", definition: "to put into effect or action", exampleSentence: "We will implement the new policy next month.", wrongAnswers: ["to cancel", "to delay", "to ignore"], difficulty: "medium", category: "business" },
+            { id: 31, word: "initiate", definition: "to begin or start", exampleSentence: "The manager will initiate the recruitment process.", wrongAnswers: ["to end", "to stop", "to complete"], difficulty: "medium", category: "business" },
+            { id: 32, word: "maintain", definition: "to keep in good condition", exampleSentence: "It's important to maintain good relationships with clients.", wrongAnswers: ["to neglect", "to destroy", "to abandon"], difficulty: "easy", category: "business" },
+            { id: 33, word: "obtain", definition: "to get or acquire", exampleSentence: "You must obtain permission before accessing the files.", wrongAnswers: ["to lose", "to give away", "to reject"], difficulty: "medium", category: "business" },
+            { id: 34, word: "participate", definition: "to take part in", exampleSentence: "All employees are encouraged to participate in the workshop.", wrongAnswers: ["to avoid", "to refuse", "to ignore"], difficulty: "easy", category: "daily" },
+            { id: 35, word: "priority", definition: "something more important than others", exampleSentence: "Customer satisfaction is our top priority.", wrongAnswers: ["last concern", "least important", "optional task"], difficulty: "medium", category: "business" },
+            { id: 36, word: "procedure", definition: "a set way of doing something", exampleSentence: "Please follow the safety procedure at all times.", wrongAnswers: ["random action", "personal choice", "unknown method"], difficulty: "easy", category: "business" },
+            { id: 37, word: "prominent", definition: "important or well-known", exampleSentence: "She is a prominent figure in the tech industry.", wrongAnswers: ["unknown", "insignificant", "hidden"], difficulty: "hard", category: "business" },
+            { id: 38, word: "relevant", definition: "closely connected or appropriate", exampleSentence: "Please include only relevant information in your report.", wrongAnswers: ["unrelated", "irrelevant", "useless"], difficulty: "medium", category: "academic" },
+            { id: 39, word: "require", definition: "to need or demand", exampleSentence: "This position requires excellent communication skills.", wrongAnswers: ["to prohibit", "to discourage", "to optional"], difficulty: "easy", category: "business" },
+            { id: 40, word: "sufficient", definition: "enough or adequate", exampleSentence: "We have sufficient funds to complete the project.", wrongAnswers: ["insufficient", "inadequate", "lacking"], difficulty: "medium", category: "business" },
+            { id: 41, word: "verify", definition: "to check or confirm truth", exampleSentence: "Please verify all data before submitting the report.", wrongAnswers: ["to assume", "to guess", "to ignore"], difficulty: "medium", category: "business" },
+            { id: 42, word: "accommodate", definition: "to provide lodging or space for", exampleSentence: "The hotel can accommodate up to 500 guests for the conference.", wrongAnswers: ["to reject", "to ignore", "to cancel"], difficulty: "medium", category: "travel" },
+            { id: 43, word: "adjacent", definition: "next to or adjoining something", exampleSentence: "The restaurant is adjacent to the hotel lobby.", wrongAnswers: ["far from", "opposite to", "unrelated to"], difficulty: "medium", category: "travel" },
+            { id: 44, word: "agenda", definition: "a list of items to be discussed", exampleSentence: "The meeting agenda includes budget review and new proposals.", wrongAnswers: ["a conclusion", "a summary", "a rejection"], difficulty: "easy", category: "business" },
+            { id: 45, word: "aggregate", definition: "a total or whole formed by combining", exampleSentence: "The aggregate sales for the year exceeded our target.", wrongAnswers: ["individual part", "small portion", "single item"], difficulty: "hard", category: "business" },
+            { id: 46, word: "allocate", definition: "to distribute resources or duties", exampleSentence: "The budget committee will allocate funds to each department.", wrongAnswers: ["to collect", "to waste", "to hide"], difficulty: "hard", category: "business" },
+            { id: 47, word: "annual", definition: "occurring once every year", exampleSentence: "The company holds an annual conference for all employees.", wrongAnswers: ["monthly", "daily", "occasional"], difficulty: "easy", category: "business" },
+            { id: 48, word: "apparent", definition: "clearly visible or understood", exampleSentence: "It was apparent that the team needed more training.", wrongAnswers: ["hidden", "unclear", "doubtful"], difficulty: "medium", category: "daily" },
+            { id: 49, word: "appropriate", definition: "suitable or proper for a situation", exampleSentence: "Business casual is appropriate attire for the event.", wrongAnswers: ["unsuitable", "improper", "wrong"], difficulty: "easy", category: "daily" },
+            { id: 50, word: "approximate", definition: "close to the actual but not exact", exampleSentence: "The approximate cost of the project is $50,000.", wrongAnswers: ["exact", "precise", "definite"], difficulty: "medium", category: "business" },
+            { id: 51, word: "arbitrary", definition: "based on random choice, not reason", exampleSentence: "The decision seemed arbitrary and lacked justification.", wrongAnswers: ["logical", "reasoned", "justified"], difficulty: "hard", category: "academic" },
+            { id: 52, word: "aspect", definition: "a particular part or feature", exampleSentence: "We need to consider every aspect of the proposal.", wrongAnswers: ["the whole thing", "unrelated matter", "conclusion"], difficulty: "medium", category: "academic" },
+            { id: 53, word: "assemble", definition: "to gather or put together", exampleSentence: "The team will assemble in the conference room at 9 AM.", wrongAnswers: ["to separate", "to scatter", "to divide"], difficulty: "easy", category: "business" },
+            { id: 54, word: "assign", definition: "to allocate a task or duty", exampleSentence: "The manager will assign specific roles to each team member.", wrongAnswers: ["to refuse", "to remove", "to ignore"], difficulty: "easy", category: "business" },
+            { id: 55, word: "assume", definition: "to suppose something is true", exampleSentence: "We assume the shipment will arrive on schedule.", wrongAnswers: ["to prove", "to verify", "to confirm"], difficulty: "easy", category: "daily" },
+            { id: 56, word: "attain", definition: "to achieve or reach", exampleSentence: "She worked hard to attain her career goals.", wrongAnswers: ["to lose", "to abandon", "to fail"], difficulty: "medium", category: "business" },
+            { id: 57, word: "attribute", definition: "a quality or characteristic", exampleSentence: "Reliability is an important attribute for any employee.", wrongAnswers: ["a flaw", "a weakness", "an error"], difficulty: "hard", category: "academic" },
+            { id: 58, word: "authorize", definition: "to give official permission", exampleSentence: "Only the director can authorize budget increases.", wrongAnswers: ["to prohibit", "to deny", "to refuse"], difficulty: "medium", category: "business" },
+            { id: 59, word: "behalf", definition: "in the interest of someone", exampleSentence: "I'm calling on behalf of the Human Resources department.", wrongAnswers: ["against", "without", "excluding"], difficulty: "hard", category: "business" },
+            { id: 60, word: "candidate", definition: "a person applying for a position", exampleSentence: "We have three qualified candidates for the position.", wrongAnswers: ["an employer", "a manager", "a retiree"], difficulty: "easy", category: "business" },
+            { id: 61, word: "capacity", definition: "the maximum amount that can be held", exampleSentence: "The auditorium has a capacity of 1,000 people.", wrongAnswers: ["minimum", "emptiness", "shortage"], difficulty: "medium", category: "business" },
+            { id: 62, word: "cease", definition: "to stop or come to an end", exampleSentence: "Production will cease during the holiday period.", wrongAnswers: ["to begin", "to continue", "to start"], difficulty: "medium", category: "business" },
+            { id: 63, word: "circulate", definition: "to move around or distribute", exampleSentence: "Please circulate the memo to all department heads.", wrongAnswers: ["to hide", "to keep private", "to destroy"], difficulty: "medium", category: "business" },
+            { id: 64, word: "clarify", definition: "to make clear or easier to understand", exampleSentence: "Could you clarify what you mean by that statement?", wrongAnswers: ["to confuse", "to hide", "to complicate"], difficulty: "easy", category: "daily" },
+            { id: 65, word: "coincide", definition: "to occur at the same time", exampleSentence: "The conference dates coincide with our annual review.", wrongAnswers: ["to conflict", "to separate", "to differ"], difficulty: "hard", category: "business" },
+            { id: 66, word: "commence", definition: "to begin or start", exampleSentence: "The training session will commence at 2 PM.", wrongAnswers: ["to end", "to finish", "to conclude"], difficulty: "medium", category: "business" },
+            { id: 67, word: "compensate", definition: "to give payment or make amends", exampleSentence: "The company will compensate employees for overtime work.", wrongAnswers: ["to take away", "to charge", "to penalize"], difficulty: "medium", category: "business" },
+            { id: 68, word: "compile", definition: "to collect and arrange information", exampleSentence: "We need to compile all customer feedback by Friday.", wrongAnswers: ["to scatter", "to destroy", "to ignore"], difficulty: "medium", category: "business" },
+            { id: 69, word: "comply", definition: "to obey or follow rules", exampleSentence: "All employees must comply with safety regulations.", wrongAnswers: ["to disobey", "to violate", "to ignore"], difficulty: "medium", category: "business" },
+            { id: 70, word: "comprehensive", definition: "including all necessary parts", exampleSentence: "The manual provides comprehensive instructions for installation.", wrongAnswers: ["incomplete", "partial", "limited"], difficulty: "hard", category: "academic" },
+            { id: 71, word: "comprise", definition: "to consist of or be made up of", exampleSentence: "The committee comprises representatives from five departments.", wrongAnswers: ["to exclude", "to eliminate", "to remove"], difficulty: "hard", category: "academic" },
+            { id: 72, word: "concern", definition: "something that worries or involves someone", exampleSentence: "Employee safety is a primary concern for management.", wrongAnswers: ["indifference", "disinterest", "neglect"], difficulty: "easy", category: "daily" },
+            { id: 73, word: "concise", definition: "brief but comprehensive", exampleSentence: "Please provide a concise summary of the meeting.", wrongAnswers: ["lengthy", "wordy", "verbose"], difficulty: "medium", category: "academic" },
+            { id: 74, word: "consecutive", definition: "following in unbroken sequence", exampleSentence: "She worked for three consecutive weekends.", wrongAnswers: ["random", "scattered", "interrupted"], difficulty: "medium", category: "daily" },
+            { id: 75, word: "constitute", definition: "to make up or form", exampleSentence: "These items constitute a complete office setup.", wrongAnswers: ["to destroy", "to separate", "to divide"], difficulty: "hard", category: "academic" },
+            { id: 76, word: "consult", definition: "to seek advice or information from", exampleSentence: "Please consult with the legal department before signing.", wrongAnswers: ["to ignore", "to avoid", "to refuse"], difficulty: "easy", category: "business" },
+            { id: 77, word: "contemporary", definition: "belonging to the present time", exampleSentence: "The office features contemporary design elements.", wrongAnswers: ["ancient", "outdated", "traditional"], difficulty: "medium", category: "daily" },
+            { id: 78, word: "continuous", definition: "without interruption or breaks", exampleSentence: "The factory operates on a continuous production schedule.", wrongAnswers: ["intermittent", "sporadic", "occasional"], difficulty: "medium", category: "business" },
+            { id: 79, word: "contribute", definition: "to give or add something", exampleSentence: "Every team member should contribute ideas to the project.", wrongAnswers: ["to withhold", "to take", "to remove"], difficulty: "easy", category: "business" },
+            { id: 80, word: "coordinate", definition: "to organize or arrange harmoniously", exampleSentence: "We need to coordinate our efforts with the sales team.", wrongAnswers: ["to disorganize", "to scatter", "to confuse"], difficulty: "medium", category: "business" },
+            { id: 81, word: "correspond", definition: "to match or be in agreement with", exampleSentence: "The invoice number should correspond with the order number.", wrongAnswers: ["to differ", "to conflict", "to disagree"], difficulty: "medium", category: "business" },
+            { id: 82, word: "credible", definition: "believable or trustworthy", exampleSentence: "The witness provided credible testimony.", wrongAnswers: ["unbelievable", "doubtful", "questionable"], difficulty: "medium", category: "daily" },
+            { id: 83, word: "cumulative", definition: "increasing by successive additions", exampleSentence: "The cumulative effect of small changes can be significant.", wrongAnswers: ["decreasing", "isolated", "individual"], difficulty: "hard", category: "academic" },
+            { id: 84, word: "deadline", definition: "the latest time by which something must be done", exampleSentence: "The deadline for submitting applications is Friday.", wrongAnswers: ["starting time", "flexible date", "suggestion"], difficulty: "easy", category: "business" },
+            { id: 85, word: "decisive", definition: "having the power to decide an outcome", exampleSentence: "Her decisive action prevented a major problem.", wrongAnswers: ["hesitant", "uncertain", "indecisive"], difficulty: "medium", category: "business" },
+            { id: 86, word: "dedicate", definition: "to devote time or resources to", exampleSentence: "The company will dedicate more resources to research.", wrongAnswers: ["to withdraw", "to neglect", "to ignore"], difficulty: "easy", category: "business" },
+            { id: 87, word: "deem", definition: "to regard or consider in a certain way", exampleSentence: "The proposal was deemed acceptable by all parties.", wrongAnswers: ["to ignore", "to reject", "to overlook"], difficulty: "hard", category: "business" },
+            { id: 88, word: "delegate", definition: "to assign responsibility to someone", exampleSentence: "Good managers know how to delegate tasks effectively.", wrongAnswers: ["to do everything", "to refuse help", "to avoid work"], difficulty: "medium", category: "business" },
+            { id: 89, word: "demonstrate", definition: "to show or prove clearly", exampleSentence: "The experiment will demonstrate how the process works.", wrongAnswers: ["to hide", "to conceal", "to confuse"], difficulty: "medium", category: "academic" },
+            { id: 90, word: "deposit", definition: "to place money in a bank or put down", exampleSentence: "Please deposit the check at your earliest convenience.", wrongAnswers: ["to withdraw", "to remove", "to take out"], difficulty: "easy", category: "business" },
+            { id: 91, word: "derive", definition: "to obtain from a source", exampleSentence: "The company derives most of its income from exports.", wrongAnswers: ["to give away", "to lose", "to waste"], difficulty: "hard", category: "academic" },
+            { id: 92, word: "designate", definition: "to officially assign or specify", exampleSentence: "This area is designated for parking only.", wrongAnswers: ["to prohibit", "to ban", "to remove"], difficulty: "medium", category: "business" },
+            { id: 93, word: "detect", definition: "to discover or identify", exampleSentence: "The system can detect errors automatically.", wrongAnswers: ["to miss", "to overlook", "to ignore"], difficulty: "medium", category: "business" },
+            { id: 94, word: "determine", definition: "to decide or establish exactly", exampleSentence: "We will determine the best course of action tomorrow.", wrongAnswers: ["to guess", "to wonder", "to avoid"], difficulty: "easy", category: "business" },
+            { id: 95, word: "devote", definition: "to give time or resources to", exampleSentence: "She devotes two hours each day to professional development.", wrongAnswers: ["to waste", "to neglect", "to avoid"], difficulty: "medium", category: "daily" },
+            { id: 96, word: "differentiate", definition: "to recognize or show differences", exampleSentence: "It's important to differentiate between facts and opinions.", wrongAnswers: ["to confuse", "to merge", "to combine"], difficulty: "medium", category: "academic" },
+            { id: 97, word: "diminish", definition: "to make or become less", exampleSentence: "The delays will diminish our chances of success.", wrongAnswers: ["to increase", "to enlarge", "to expand"], difficulty: "medium", category: "business" },
+            { id: 98, word: "disclose", definition: "to make known or reveal", exampleSentence: "Companies must disclose financial information to shareholders.", wrongAnswers: ["to hide", "to conceal", "to keep secret"], difficulty: "medium", category: "business" },
+            { id: 99, word: "discrete", definition: "individually separate and distinct", exampleSentence: "The project is divided into discrete phases.", wrongAnswers: ["combined", "merged", "connected"], difficulty: "hard", category: "academic" },
+            { id: 100, word: "disperse", definition: "to distribute or scatter", exampleSentence: "The crowd began to disperse after the event.", wrongAnswers: ["to gather", "to collect", "to assemble"], difficulty: "medium", category: "daily" },
+            { id: 101, word: "distinct", definition: "recognizably different", exampleSentence: "Each department has distinct responsibilities.", wrongAnswers: ["similar", "identical", "same"], difficulty: "medium", category: "daily" },
+            { id: 102, word: "distribute", definition: "to give out or deliver", exampleSentence: "We will distribute the materials at the beginning of class.", wrongAnswers: ["to collect", "to gather", "to keep"], difficulty: "easy", category: "business" },
+            { id: 103, word: "diverse", definition: "showing variety or differences", exampleSentence: "The company has a diverse workforce.", wrongAnswers: ["uniform", "homogeneous", "identical"], difficulty: "easy", category: "business" },
+            { id: 104, word: "dominate", definition: "to have control or influence over", exampleSentence: "One company dominates the market in this sector.", wrongAnswers: ["to submit", "to yield", "to surrender"], difficulty: "medium", category: "business" },
+            { id: 105, word: "draft", definition: "a preliminary version of a document", exampleSentence: "Please review the draft proposal before the meeting.", wrongAnswers: ["final version", "published work", "completed document"], difficulty: "easy", category: "business" },
+            { id: 106, word: "duplicate", definition: "to make an exact copy of", exampleSentence: "Please duplicate these documents for all attendees.", wrongAnswers: ["to destroy", "to create original", "to vary"], difficulty: "easy", category: "business" },
+            { id: 107, word: "duration", definition: "the length of time something lasts", exampleSentence: "The training course has a duration of six weeks.", wrongAnswers: ["beginning", "start", "initiation"], difficulty: "medium", category: "daily" },
+            { id: 108, word: "elaborate", definition: "detailed and complicated", exampleSentence: "The plan requires elaborate preparation.", wrongAnswers: ["simple", "basic", "plain"], difficulty: "medium", category: "academic" },
+            { id: 109, word: "eligible", definition: "qualified or entitled to something", exampleSentence: "All full-time employees are eligible for benefits.", wrongAnswers: ["disqualified", "ineligible", "excluded"], difficulty: "easy", category: "business" },
+            { id: 110, word: "eliminate", definition: "to remove or get rid of", exampleSentence: "We need to eliminate unnecessary expenses.", wrongAnswers: ["to add", "to include", "to keep"], difficulty: "easy", category: "business" },
+            { id: 111, word: "emphasize", definition: "to give special importance to", exampleSentence: "The speaker will emphasize the key points.", wrongAnswers: ["to minimize", "to ignore", "to overlook"], difficulty: "medium", category: "academic" },
+            { id: 112, word: "enable", definition: "to make possible or give power to", exampleSentence: "This software will enable faster data processing.", wrongAnswers: ["to prevent", "to hinder", "to block"], difficulty: "easy", category: "business" },
+            { id: 113, word: "encounter", definition: "to meet or experience", exampleSentence: "We may encounter some challenges during implementation.", wrongAnswers: ["to avoid", "to escape", "to miss"], difficulty: "medium", category: "daily" },
+            { id: 114, word: "enhance", definition: "to improve or increase quality", exampleSentence: "The upgrades will enhance system performance.", wrongAnswers: ["to worsen", "to degrade", "to damage"], difficulty: "medium", category: "business" },
+            { id: 115, word: "ensure", definition: "to make certain that something happens", exampleSentence: "Please ensure all doors are locked before leaving.", wrongAnswers: ["to prevent", "to risk", "to doubt"], difficulty: "easy", category: "daily" },
+            { id: 116, word: "equivalent", definition: "equal in value or meaning", exampleSentence: "A bachelor's degree or equivalent experience is required.", wrongAnswers: ["different", "unequal", "inferior"], difficulty: "medium", category: "academic" },
+            { id: 117, word: "erode", definition: "to gradually wear away", exampleSentence: "Poor service can erode customer loyalty.", wrongAnswers: ["to build", "to strengthen", "to preserve"], difficulty: "hard", category: "business" },
+            { id: 118, word: "essential", definition: "absolutely necessary or important", exampleSentence: "Good communication is essential for teamwork.", wrongAnswers: ["optional", "unnecessary", "unimportant"], difficulty: "easy", category: "daily" },
+            { id: 119, word: "estimate", definition: "to roughly calculate or judge", exampleSentence: "Can you estimate how long the project will take?", wrongAnswers: ["to know exactly", "to prove", "to avoid"], difficulty: "easy", category: "business" },
+            { id: 120, word: "evaluate", definition: "to assess or judge the value of", exampleSentence: "We will evaluate all applications carefully.", wrongAnswers: ["to ignore", "to guess", "to assume"], difficulty: "medium", category: "business" },
+            { id: 121, word: "evident", definition: "clearly seen or understood", exampleSentence: "It was evident that more training was needed.", wrongAnswers: ["hidden", "unclear", "doubtful"], difficulty: "medium", category: "daily" },
+            { id: 122, word: "exceed", definition: "to go beyond a limit", exampleSentence: "Sales exceeded our projections by 15%.", wrongAnswers: ["to fall short", "to meet", "to reduce"], difficulty: "medium", category: "business" },
+            { id: 123, word: "exclude", definition: "to leave out or not include", exampleSentence: "The price excludes shipping and handling fees.", wrongAnswers: ["to include", "to add", "to incorporate"], difficulty: "easy", category: "business" },
+            { id: 124, word: "execute", definition: "to carry out or accomplish", exampleSentence: "The team executed the plan flawlessly.", wrongAnswers: ["to plan only", "to cancel", "to postpone"], difficulty: "medium", category: "business" },
+            { id: 125, word: "exhibit", definition: "to show or display", exampleSentence: "The graphs exhibit a clear upward trend.", wrongAnswers: ["to hide", "to conceal", "to cover"], difficulty: "medium", category: "academic" },
+            { id: 126, word: "expand", definition: "to increase in size or scope", exampleSentence: "The company plans to expand into new markets.", wrongAnswers: ["to shrink", "to reduce", "to contract"], difficulty: "easy", category: "business" },
+            { id: 127, word: "explicit", definition: "clearly and directly expressed", exampleSentence: "The contract contains explicit terms and conditions.", wrongAnswers: ["vague", "unclear", "implicit"], difficulty: "hard", category: "academic" },
+            { id: 128, word: "expose", definition: "to reveal or make visible", exampleSentence: "The investigation exposed several problems.", wrongAnswers: ["to hide", "to cover", "to protect"], difficulty: "medium", category: "daily" },
+            { id: 129, word: "extend", definition: "to make longer or larger", exampleSentence: "We decided to extend the deadline by one week.", wrongAnswers: ["to shorten", "to reduce", "to limit"], difficulty: "easy", category: "business" },
+            { id: 130, word: "facilitate", definition: "to make easier or help", exampleSentence: "Technology can facilitate remote collaboration.", wrongAnswers: ["to hinder", "to prevent", "to complicate"], difficulty: "hard", category: "business" },
+            { id: 131, word: "feasible", definition: "possible to do or achieve", exampleSentence: "The plan is feasible within our current budget.", wrongAnswers: ["impossible", "impractical", "unrealistic"], difficulty: "medium", category: "business" },
+            { id: 132, word: "fluctuate", definition: "to change irregularly", exampleSentence: "Prices tend to fluctuate based on demand.", wrongAnswers: ["to remain stable", "to stay constant", "to be fixed"], difficulty: "hard", category: "business" },
+            { id: 133, word: "formulate", definition: "to create or devise a plan", exampleSentence: "The team needs to formulate a marketing strategy.", wrongAnswers: ["to destroy", "to abandon", "to ignore"], difficulty: "hard", category: "business" },
+            { id: 134, word: "fundamental", definition: "forming a necessary base or core", exampleSentence: "Understanding basics is fundamental to success.", wrongAnswers: ["unimportant", "minor", "optional"], difficulty: "medium", category: "academic" },
+            { id: 135, word: "generate", definition: "to produce or create", exampleSentence: "The campaign should generate new customer interest.", wrongAnswers: ["to destroy", "to eliminate", "to prevent"], difficulty: "easy", category: "business" },
+            { id: 136, word: "guideline", definition: "a general rule or principle", exampleSentence: "Please follow the safety guidelines at all times.", wrongAnswers: ["strict law", "absolute rule", "requirement"], difficulty: "easy", category: "business" },
+            { id: 137, word: "identify", definition: "to recognize or establish identity", exampleSentence: "Can you identify the main problems in the report?", wrongAnswers: ["to hide", "to confuse", "to ignore"], difficulty: "easy", category: "daily" },
+            { id: 138, word: "illustrate", definition: "to explain or make clear by example", exampleSentence: "The chart illustrates the sales trend over time.", wrongAnswers: ["to confuse", "to hide", "to complicate"], difficulty: "medium", category: "academic" },
+            { id: 139, word: "imply", definition: "to suggest without saying directly", exampleSentence: "His tone seemed to imply disagreement.", wrongAnswers: ["to state clearly", "to deny", "to prove"], difficulty: "medium", category: "academic" },
+            { id: 140, word: "impose", definition: "to establish or apply by authority", exampleSentence: "The government may impose new regulations.", wrongAnswers: ["to remove", "to lift", "to cancel"], difficulty: "medium", category: "business" },
+            { id: 141, word: "incentive", definition: "something that motivates action", exampleSentence: "The bonus serves as an incentive for better performance.", wrongAnswers: ["discouragement", "penalty", "punishment"], difficulty: "medium", category: "business" },
+            { id: 142, word: "incorporate", definition: "to include or combine", exampleSentence: "We will incorporate your feedback into the final draft.", wrongAnswers: ["to exclude", "to remove", "to separate"], difficulty: "medium", category: "business" },
+            { id: 143, word: "indicate", definition: "to point out or show", exampleSentence: "The results indicate a need for improvement.", wrongAnswers: ["to hide", "to conceal", "to confuse"], difficulty: "easy", category: "daily" },
+            { id: 144, word: "individual", definition: "single or separate", exampleSentence: "Each individual case will be reviewed carefully.", wrongAnswers: ["collective", "group", "combined"], difficulty: "easy", category: "daily" },
+            { id: 145, word: "inevitable", definition: "certain to happen", exampleSentence: "Some changes in the industry are inevitable.", wrongAnswers: ["avoidable", "preventable", "unlikely"], difficulty: "hard", category: "academic" },
+            { id: 146, word: "infer", definition: "to conclude from evidence", exampleSentence: "From her comments, I infer that she agrees with the plan.", wrongAnswers: ["to state directly", "to prove", "to deny"], difficulty: "hard", category: "academic" },
+            { id: 147, word: "initiate", definition: "to cause something to begin", exampleSentence: "The manager will initiate the new hiring process.", wrongAnswers: ["to end", "to stop", "to prevent"], difficulty: "medium", category: "business" },
+            { id: 148, word: "innovate", definition: "to introduce new ideas or methods", exampleSentence: "Companies must innovate to stay competitive.", wrongAnswers: ["to copy", "to imitate", "to repeat"], difficulty: "medium", category: "business" },
+            { id: 149, word: "inspect", definition: "to examine carefully", exampleSentence: "Inspectors will inspect the facility next week.", wrongAnswers: ["to ignore", "to overlook", "to neglect"], difficulty: "easy", category: "business" },
+            { id: 150, word: "instance", definition: "an example or single occurrence", exampleSentence: "This is just one instance of excellent customer service.", wrongAnswers: ["general rule", "total", "summary"], difficulty: "medium", category: "daily" },
+            { id: 151, word: "integral", definition: "necessary to make whole", exampleSentence: "Communication is an integral part of management.", wrongAnswers: ["unnecessary", "optional", "separate"], difficulty: "hard", category: "academic" },
+            { id: 152, word: "interpret", definition: "to explain the meaning of", exampleSentence: "Different people may interpret the data differently.", wrongAnswers: ["to ignore", "to misunderstand", "to confuse"], difficulty: "medium", category: "academic" },
+            { id: 153, word: "intervene", definition: "to come between or interfere", exampleSentence: "The supervisor had to intervene in the dispute.", wrongAnswers: ["to ignore", "to avoid", "to watch passively"], difficulty: "medium", category: "business" },
+            { id: 154, word: "investigate", definition: "to examine systematically", exampleSentence: "The committee will investigate the allegations.", wrongAnswers: ["to ignore", "to accept blindly", "to overlook"], difficulty: "easy", category: "business" },
+            { id: 155, word: "invoke", definition: "to call upon or cite as authority", exampleSentence: "The lawyer will invoke several precedents in the case.", wrongAnswers: ["to ignore", "to dismiss", "to reject"], difficulty: "hard", category: "academic" },
+            { id: 156, word: "justify", definition: "to show to be right or reasonable", exampleSentence: "Can you justify the high costs of this project?", wrongAnswers: ["to condemn", "to criticize", "to reject"], difficulty: "medium", category: "business" },
+            { id: 157, word: "label", definition: "to attach a name or category to", exampleSentence: "Please label all packages with the correct addresses.", wrongAnswers: ["to remove tag", "to lose", "to hide"], difficulty: "easy", category: "business" },
+            { id: 158, word: "legislate", definition: "to make or enact laws", exampleSentence: "The government plans to legislate on environmental issues.", wrongAnswers: ["to break laws", "to ignore laws", "to protest"], difficulty: "hard", category: "academic" },
+            { id: 159, word: "likewise", definition: "in the same way, also", exampleSentence: "The report was late; likewise, the budget review is delayed.", wrongAnswers: ["differently", "oppositely", "contrarily"], difficulty: "medium", category: "daily" },
+            { id: 160, word: "locate", definition: "to find or establish position", exampleSentence: "Can you locate the missing documents?", wrongAnswers: ["to lose", "to hide", "to misplace"], difficulty: "easy", category: "daily" },
+            { id: 161, word: "maintain", definition: "to keep in good condition", exampleSentence: "Regular servicing helps maintain equipment performance.", wrongAnswers: ["to neglect", "to damage", "to destroy"], difficulty: "easy", category: "business" },
+            { id: 162, word: "manipulate", definition: "to handle or control skillfully", exampleSentence: "The software allows users to manipulate images easily.", wrongAnswers: ["to leave alone", "to ignore", "to avoid"], difficulty: "hard", category: "business" },
+            { id: 163, word: "maximize", definition: "to increase to the greatest amount", exampleSentence: "The goal is to maximize profits while reducing costs.", wrongAnswers: ["to minimize", "to reduce", "to limit"], difficulty: "medium", category: "business" },
+            { id: 164, word: "mechanism", definition: "a system or process for achieving something", exampleSentence: "We need a mechanism to ensure quality control.", wrongAnswers: ["chaos", "disorder", "randomness"], difficulty: "hard", category: "academic" },
+            { id: 165, word: "migrate", definition: "to move from one place to another", exampleSentence: "The company will migrate data to the new system.", wrongAnswers: ["to stay put", "to remain", "to settle"], difficulty: "medium", category: "business" },
+            { id: 166, word: "minimal", definition: "very small or the least possible", exampleSentence: "The changes will have minimal impact on operations.", wrongAnswers: ["maximal", "huge", "significant"], difficulty: "easy", category: "business" },
+            { id: 167, word: "minimize", definition: "to reduce to the smallest amount", exampleSentence: "We should minimize risks wherever possible.", wrongAnswers: ["to maximize", "to increase", "to expand"], difficulty: "easy", category: "business" },
+            { id: 168, word: "modify", definition: "to make partial changes to", exampleSentence: "We may need to modify the original plan.", wrongAnswers: ["to keep unchanged", "to preserve exactly", "to maintain"], difficulty: "easy", category: "business" },
+            { id: 169, word: "monitor", definition: "to observe and check regularly", exampleSentence: "Supervisors monitor employee performance monthly.", wrongAnswers: ["to ignore", "to neglect", "to overlook"], difficulty: "easy", category: "business" },
+            { id: 170, word: "mutual", definition: "shared by two or more parties", exampleSentence: "The agreement is based on mutual trust and respect.", wrongAnswers: ["one-sided", "individual", "unilateral"], difficulty: "medium", category: "business" },
+            { id: 171, word: "network", definition: "a system of interconnected people or things", exampleSentence: "Building a professional network is important for career growth.", wrongAnswers: ["isolation", "separation", "disconnection"], difficulty: "easy", category: "business" },
+            { id: 172, word: "objective", definition: "a goal or aim to achieve", exampleSentence: "Our main objective is to increase customer satisfaction.", wrongAnswers: ["subjective opinion", "personal view", "bias"], difficulty: "easy", category: "business" },
+            { id: 173, word: "obtain", definition: "to get or acquire", exampleSentence: "You must obtain approval before proceeding.", wrongAnswers: ["to lose", "to give up", "to surrender"], difficulty: "medium", category: "business" },
+            { id: 174, word: "occupy", definition: "to fill or take up space or time", exampleSentence: "The meeting will occupy most of the afternoon.", wrongAnswers: ["to vacate", "to empty", "to leave"], difficulty: "easy", category: "daily" },
+            { id: 175, word: "occur", definition: "to happen or take place", exampleSentence: "The conference will occur in May next year.", wrongAnswers: ["to prevent", "to stop", "to cancel"], difficulty: "easy", category: "daily" },
+            { id: 176, word: "ongoing", definition: "continuing or still in progress", exampleSentence: "The investigation is ongoing and may take several months.", wrongAnswers: ["completed", "finished", "ended"], difficulty: "easy", category: "business" },
+            { id: 177, word: "option", definition: "a choice or alternative", exampleSentence: "We have several options for solving this problem.", wrongAnswers: ["requirement", "obligation", "mandate"], difficulty: "easy", category: "daily" },
+            { id: 178, word: "outcome", definition: "the result or consequence", exampleSentence: "We are pleased with the outcome of the negotiations.", wrongAnswers: ["beginning", "cause", "start"], difficulty: "easy", category: "business" },
+            { id: 179, word: "overall", definition: "taking everything into account", exampleSentence: "Overall, the project was a success.", wrongAnswers: ["partially", "incompletely", "specifically"], difficulty: "easy", category: "daily" },
+            { id: 180, word: "participate", definition: "to take part in", exampleSentence: "All employees are encouraged to participate in training.", wrongAnswers: ["to avoid", "to refuse", "to abstain"], difficulty: "easy", category: "daily" },
+            { id: 181, word: "perceive", definition: "to become aware of or understand", exampleSentence: "How do customers perceive our brand?", wrongAnswers: ["to ignore", "to misunderstand", "to overlook"], difficulty: "medium", category: "business" },
+            { id: 182, word: "persist", definition: "to continue firmly despite difficulty", exampleSentence: "If the problem persists, contact technical support.", wrongAnswers: ["to quit", "to give up", "to stop"], difficulty: "medium", category: "daily" },
+            { id: 183, word: "perspective", definition: "a particular viewpoint", exampleSentence: "The report offers a fresh perspective on the issue.", wrongAnswers: ["blindness", "ignorance", "unawareness"], difficulty: "medium", category: "academic" },
+            { id: 184, word: "phase", definition: "a distinct period or stage", exampleSentence: "The project is in its final phase of development.", wrongAnswers: ["entirety", "whole period", "beginning only"], difficulty: "easy", category: "business" },
+            { id: 185, word: "phenomenon", definition: "a fact or occurrence that is observed", exampleSentence: "Climate change is a global phenomenon.", wrongAnswers: ["impossibility", "fantasy", "fiction"], difficulty: "hard", category: "academic" },
+            { id: 186, word: "portion", definition: "a part of a whole", exampleSentence: "A large portion of the budget goes to salaries.", wrongAnswers: ["everything", "total", "whole"], difficulty: "easy", category: "daily" },
+            { id: 187, word: "potential", definition: "having the capacity to become or develop", exampleSentence: "The new market has enormous potential for growth.", wrongAnswers: ["impossibility", "limitation", "restriction"], difficulty: "easy", category: "business" },
+            { id: 188, word: "precede", definition: "to come before in time or order", exampleSentence: "A brief introduction will precede the main presentation.", wrongAnswers: ["to follow", "to come after", "to succeed"], difficulty: "medium", category: "academic" },
+            { id: 189, word: "precise", definition: "exact and accurate", exampleSentence: "Please give me the precise time of the meeting.", wrongAnswers: ["approximate", "vague", "unclear"], difficulty: "easy", category: "daily" },
+            { id: 190, word: "predict", definition: "to say what will happen in future", exampleSentence: "Experts predict continued growth in the tech sector.", wrongAnswers: ["to remember", "to recall", "to report"], difficulty: "easy", category: "business" },
+            { id: 191, word: "preliminary", definition: "coming before the main event", exampleSentence: "These are just preliminary results; final data follows.", wrongAnswers: ["final", "conclusive", "definitive"], difficulty: "medium", category: "academic" },
+            { id: 192, word: "preserve", definition: "to maintain or keep safe", exampleSentence: "We must preserve the quality of our products.", wrongAnswers: ["to destroy", "to ruin", "to damage"], difficulty: "medium", category: "business" },
+            { id: 193, word: "presume", definition: "to suppose something is true", exampleSentence: "I presume you've read the report already.", wrongAnswers: ["to know for certain", "to prove", "to verify"], difficulty: "medium", category: "daily" },
+            { id: 194, word: "previous", definition: "existing or occurring before", exampleSentence: "Please refer to my previous email for details.", wrongAnswers: ["following", "next", "future"], difficulty: "easy", category: "daily" },
+            { id: 195, word: "principal", definition: "most important or main", exampleSentence: "The principal reason for the delay was bad weather.", wrongAnswers: ["minor", "secondary", "least important"], difficulty: "medium", category: "business" },
+            { id: 196, word: "proceed", definition: "to continue or move forward", exampleSentence: "We will proceed with the plan as discussed.", wrongAnswers: ["to stop", "to retreat", "to go back"], difficulty: "easy", category: "business" },
+            { id: 197, word: "prohibit", definition: "to formally forbid", exampleSentence: "Company policy prohibits personal use of work computers.", wrongAnswers: ["to allow", "to permit", "to encourage"], difficulty: "medium", category: "business" },
+            { id: 198, word: "promote", definition: "to support or encourage", exampleSentence: "The campaign aims to promote healthy lifestyles.", wrongAnswers: ["to discourage", "to prevent", "to hinder"], difficulty: "easy", category: "business" },
+            { id: 199, word: "proportion", definition: "a part considered in relation to the whole", exampleSentence: "A large proportion of sales come from online orders.", wrongAnswers: ["whole amount", "total sum", "everything"], difficulty: "medium", category: "business" },
+            { id: 200, word: "prospect", definition: "the possibility of future success", exampleSentence: "The company has good prospects for expansion.", wrongAnswers: ["certainty of failure", "impossibility", "no chance"], difficulty: "medium", category: "business" }
+        ];
+
+        // 應用狀態
+        let currentQuestionIndex = 0;
+        let questions = [];
+        let selectedAnswer = null;
+        let showFeedback = false;
+        let isCorrect = false;
+        let progress = {
+            totalQuestions: 200,
+            answeredQuestions: 0,
+            correctAnswers: 0,
+            currentStreak: 0
+        };
+
+        // 初始化問題
+        function initializeQuestions() {
+            const shuffled = [...vocabularyData].sort(() => Math.random() - 0.5);
+            questions = shuffled.map((vocab, index) => {
+                const questionType = index % 2 === 0 ? "meaning" : "listening";
+                const allOptions = [vocab.definition, ...vocab.wrongAnswers].sort(() => Math.random() - 0.5);
+                
+                return {
+                    id: vocab.id,
+                    type: questionType,
+                    wordId: vocab.id,
+                    word: vocab.word,
+                    correctAnswer: vocab.definition,
+                    options: allOptions,
+                    exampleSentence: vocab.exampleSentence
+                };
+            });
+        }
+
+        // 文字轉語音
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // 渲染應用
+        function render() {
+            const app = document.getElementById('app');
+            const currentQuestion = questions[currentQuestionIndex];
+            const accuracy = progress.answeredQuestions > 0
+                ? Math.round((progress.correctAnswers / progress.answeredQuestions) * 100)
+                : 0;
+
+            if (!currentQuestion) {
+                app.innerHTML = `
+                    <div class="complete-screen">
+                        <div class="complete-icon">🎉</div>
+                        <h2 class="complete-title">恭喜完成！</h2>
+                        <p style="margin: 20px 0;">您已完成所有200個TOEIC詞彙問題！</p>
+                        
+                        <div class="stats" style="margin: 30px 0;">
+                            <div class="stat-card">
+                                <div class="label">總題數</div>
+                                <div class="value">${progress.totalQuestions}</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="label">答對數</div>
+                                <div class="value">${progress.correctAnswers}</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="label">正確率</div>
+                                <div class="value">${accuracy}%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="label">連續答對</div>
+                                <div class="value">${progress.currentStreak}</div>
+                            </div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="restart()">開始新的練習</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const progressPercent = (progress.answeredQuestions / progress.totalQuestions) * 100;
+
+            app.innerHTML = `
+                <div class="header">
+                    <h1>TOEIC 詞彙練習</h1>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="label">已答題</div>
+                            <div class="value">${progress.answeredQuestions}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">答對數</div>
+                            <div class="value">${progress.correctAnswers}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">正確率</div>
+                            <div class="value">${accuracy}%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">連續答對</div>
+                            <div class="value">${progress.currentStreak}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <span class="question-type">${currentQuestion.type === 'meaning' ? '詞義選擇' : '聽力練習'}</span>
+                    <div class="question-number">第 ${currentQuestionIndex + 1} 題 / 共 ${questions.length} 題</div>
+                    ${currentQuestion.type === 'meaning' ? 
+                        `<div class="word">${currentQuestion.word}</div>` : 
+                        `<div class="word">🔊 聽單字並選擇正確詞義</div>`
+                    }
+                </div>
+
+                ${currentQuestion.type === 'listening' ? `
+                    <div class="audio-player">
+                        <button class="audio-btn" onclick="speakText('${currentQuestion.word}')">
+                            🔊 播放單字
+                        </button>
+                        <button class="audio-btn" onclick="speakText('${currentQuestion.exampleSentence}')" style="margin-left: 10px;">
+                            🔊 播放例句
+                        </button>
+                    </div>
+                ` : ''}
+
+                <div class="options">
+                    ${currentQuestion.options.map((option, idx) => {
+                        let className = 'option';
+                        if (selectedAnswer === option) className += ' selected';
+                        if (showFeedback) {
+                            className += ' disabled';
+                            if (option === currentQuestion.correctAnswer) {
+                                className += ' correct';
+                            } else if (selectedAnswer === option && !isCorrect) {
+                                className += ' incorrect';
+                            }
+                        }
+                        return `
+                            <div class="${className}" onclick="selectAnswer('${option.replace(/'/g, "\\'")}')">
+                                ${String.fromCharCode(65 + idx)}. ${option}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                ${showFeedback ? `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div class="feedback-title">${isCorrect ? '✓ 答對了！' : '✗ 答錯了'}</div>
+                        <p><strong>正確答案：</strong>${currentQuestion.correctAnswer}</p>
+                        <p><strong>例句：</strong>${currentQuestion.exampleSentence}</p>
+                        <button class="submit-btn" onclick="nextQuestion()" style="margin-top: 15px;">下一題</button>
+                    </div>
+                ` : `
+                    <button class="submit-btn" onclick="submitAnswer()" ${!selectedAnswer ? 'disabled' : ''}>
+                        提交答案
+                    </button>
+                `}
+            `;
+        }
+
+        // 選擇答案
+        function selectAnswer(answer) {
+            if (showFeedback) return;
+            selectedAnswer = answer;
+            render();
+        }
+
+        // 提交答案
+        function submitAnswer() {
+            if (!selectedAnswer) return;
+            
+            isCorrect = selectedAnswer === questions[currentQuestionIndex].correctAnswer;
+            showFeedback = true;
+            
+            progress.answeredQuestions++;
+            if (isCorrect) {
+                progress.correctAnswers++;
+                progress.currentStreak++;
+            } else {
+                progress.currentStreak = 0;
+            }
+            
+            render();
+        }
+
+        // 下一題
+        function nextQuestion() {
+            currentQuestionIndex++;
+            selectedAnswer = null;
+            showFeedback = false;
+            isCorrect = false;
+            render();
+        }
+
+        // 重新開始
+        function restart() {
+            currentQuestionIndex = 0;
+            selectedAnswer = null;
+            showFeedback = false;
+            isCorrect = false;
+            progress = {
+                totalQuestions: 200,
+                answeredQuestions: 0,
+                correctAnswers: 0,
+                currentStreak: 0
+            };
+            initializeQuestions();
+            render();
+        }
+
+        // 初始化應用
+        initializeQuestions();
+        render();
+    </script>
+</body>
+</html>
